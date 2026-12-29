@@ -1,0 +1,51 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <meta name="csrf-token" content="{{ csrf_token }}">
+
+  <title>Quran</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=Figtree:wght@400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="{% static 'quran.css' %}">
+</head>
+
+<body>
+  <header class="top">
+    <a class="back" href="{% url 'home' %}" aria-label="Back to home">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 18l-6-6 6-6"/></svg>
+    </a>
+    <h1>Quran</h1>
+  </header>
+
+  <main class="layout" id="layout">
+
+
+    <section class="surahs" id="surahs" aria-label="List of surahs">
+      <div class="surahs-head">
+        <label class="sr-only" for="search">Search surahs</label>
+        <input id="search" type="search" placeholder="Search by name or number" autocomplete="off">
+      </div>
+      <div class="surah-list" id="surah-list">
+        <p class="status">Loading surahs…</p>
+      </div>
+      <noscript><p class="status">Please enable JavaScript to read the Quran here.</p></noscript>
+    </section>
+
+    <!-- Section B: the clicked surah -->
+    <section class="ayahs" id="ayahs" aria-live="polite">
+      <div class="ayah-views" id="ayah-views">
+        <div class="placeholder">
+          <p class="placeholder-title">Choose a surah to start reading</p>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <script src="{% static 'script/quran.js' %}"></script>
+</body>
+</html>

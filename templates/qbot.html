@@ -1,0 +1,49 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="csrf-token" content="{{ csrf_token }}">
+  <title>QAI | Qapp</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=Figtree:wght@400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="{% static 'qbot.css' %}">
+</head>
+<body>
+
+  <header class="top">
+    <a class="back" href="#" aria-label="Back to home">
+      <!--<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 18l-6-6 6-6"/></svg>-->
+    </a>
+    <h1>QAI</h1>
+  </header>
+
+  <main id="chat" class="chat" aria-live="polite">
+    <section id="empty" class="empty">
+      <p class="empty-title">Ask about the Quran</p>
+      <p class="empty-sub">Every answer comes with verses as evidence.</p>
+      <div class="chips">
+        <button type="button" class="chip">What does the Quran say about prayer?</button>
+        <button type="button" class="chip">What does the Quran say about patience?</button>
+        <button type="button" class="chip">How does the Quran describe charity?</button>
+        <button type="button" class="chip">What does the Quran say about parents?</button>
+      </div>
+    </section>
+  </main>
+
+  <footer class="composer">
+    <form id="ask-form" data-url="{% url 'ask' %}">
+      <label for="question" class="sr-only">Your question</label>
+      <textarea id="question" rows="1" maxlength="500" placeholder="Ask a question about the Quran" required></textarea>
+      <button id="send" type="submit" aria-label="Send question">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+      </button>
+    </form>
+    <p class="note">QAI can make mistakes. For religious rulings, ask a qualified scholar.</p>
+  </footer>
+
+  <script src="{% static 'script/qbot.js' %}"></script>
+</body>
+</html>

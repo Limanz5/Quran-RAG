@@ -1,0 +1,210 @@
+:root {
+  --bg: #f1f5f3;
+  --ink: #12261f;
+  --muted: #4d6159;
+  --green: #14594a;
+  --green-soft: #dcebe5;
+  --indigo: #2d3b78;
+  --indigo-soft: #e0e4f4;
+  --brass: #9a6f1c;
+  --brass-soft: #f1e6cc;
+  --card-text: var(--ink);
+  --radius: 20px;
+  --font-display: "Amiri", Georgia, serif;
+  --font-body: "Figtree", system-ui, -apple-system, "Segoe UI", sans-serif;
+  color-scheme: light dark;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --bg: #0d1a16;
+    --ink: #e8f0ec;
+    --muted: #a3b8af;
+    --green: #7fd1b9;
+    --green-soft: #153a31;
+    --indigo: #a9b6f2;
+    --indigo-soft: #1c2447;
+    --brass: #e0b861;
+    --brass-soft: #3a2e12;
+  }
+}
+
+*, *::before, *::after { box-sizing: border-box; }
+
+html { -webkit-text-size-adjust: 100%; }
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  background: var(--bg);
+  color: var(--ink);
+  font-family: var(--font-body);
+  line-height: 1.55;
+}
+
+.wrap {
+  width: 100%;
+  max-width: 1080px;
+  margin: 0 auto;
+  padding: 0 clamp(1rem, 4vw, 2rem);
+  flex: 1;
+}
+
+/* Header */
+.site-header {
+  max-width: 1080px;
+  width: 100%;
+  margin: 0 auto;
+  padding: 1.25rem clamp(1rem, 4vw, 2rem);
+}
+
+.brand {
+  font-family: var(--font-display);
+  font-size: 1.75rem;
+  font-weight: 700;
+  color: var(--green);
+  text-decoration: none;
+}
+
+/* Hero */
+.hero {
+  padding: clamp(1.5rem, 6vw, 4rem) 0 clamp(1.5rem, 4vw, 2.5rem);
+  text-align: center;
+}
+
+.bismillah {
+  font-family: var(--font-display);
+  font-size: clamp(2rem, 7vw, 3.75rem);
+  line-height: 1.6;
+  margin: 0;
+  color: var(--green);
+}
+
+.hero h1 {
+  font-family: var(--font-display);
+  font-size: clamp(1.5rem, 4vw, 2.25rem);
+  font-weight: 400;
+  margin: 0.5rem 0 0.25rem;
+}
+
+.lead {
+  max-width: 34rem;
+  margin: 0 auto;
+  color: var(--muted);
+  font-size: clamp(1rem, 2.5vw, 1.125rem);
+}
+
+/* Grid */
+.grid {
+  display: grid;
+  grid-template-columns: repeat(6, 1fr);
+  gap: clamp(0.75rem, 2vw, 1.25rem);
+  padding-bottom: 3rem;
+}
+
+.card {
+  display: flex;
+  flex-direction: column;
+  gap: 0.35rem;
+  grid-column: span 2;
+  padding: clamp(1.1rem, 3vw, 1.75rem);
+  border-radius: var(--radius);
+  background: var(--green-soft);
+  color: var(--card-text);
+  text-decoration: none;
+  border: 1.5px solid transparent;
+  transition: transform 0.15s ease, border-color 0.15s ease;
+}
+
+.card:hover { transform: translateY(-3px); border-color: currentColor; }
+.card:focus-visible { outline: 3px solid var(--brass); outline-offset: 3px; }
+
+.card h2 {
+  font-family: var(--font-display);
+  font-size: clamp(1.4rem, 3vw, 1.75rem);
+  line-height: 1.2;
+  margin: 0.75rem 0 0;
+}
+
+.card p { margin: 0; color: var(--muted); }
+
+.icon {
+  display: grid;
+  place-items: center;
+  width: 2.75rem;
+  height: 2.75rem;
+  border-radius: 12px;
+  background: var(--bg);
+}
+
+.icon svg {
+  width: 1.4rem;
+  height: 1.4rem;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.8;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+/* The Quran card is the lead feature */
+.card-quran {
+  grid-column: span 4;
+  background: var(--green);
+  color: #fff;
+  min-height: 15rem;
+}
+.card-quran p { color: rgba(255, 255, 255, 0.82); }
+.card-quran .icon { background: rgba(255, 255, 255, 0.16); }
+.card-quran:hover { border-color: #fff; }
+
+@media (prefers-color-scheme: dark) {
+  .card-quran { background: #1c6b59; }
+}
+
+.ayah {
+  margin-top: auto;
+  padding-top: 1.25rem;
+  font-family: var(--font-display);
+  font-size: clamp(1.4rem, 3.5vw, 2rem);
+  line-height: 1.7;
+}
+
+.card-qai { background: var(--indigo-soft); color: var(--indigo); }
+.card-daily { background: var(--brass-soft); color: var(--brass); }
+.card-journal { background: var(--green-soft); color: var(--green); }
+.card-prayer { background: var(--indigo-soft); color: var(--indigo); }
+
+.card-qai h2, .card-daily h2, .card-journal h2, .card-prayer h2 { color: inherit; }
+.card-qai .icon, .card-daily .icon, .card-journal .icon, .card-prayer .icon { color: inherit; }
+
+/* Footer */
+.site-footer {
+  text-align: center;
+  padding: 1.5rem 1rem;
+  color: var(--muted);
+  font-size: 0.9rem;
+}
+.site-footer p { margin: 0; }
+
+/* Tablet: two columns */
+@media (max-width: 860px) {
+  .grid { grid-template-columns: repeat(2, 1fr); }
+  .card { grid-column: span 1; }
+  .card-quran { grid-column: span 2; min-height: 12rem; }
+  .card-prayer { grid-column: span 2; }
+}
+
+/* Phone: one column */
+@media (max-width: 540px) {
+  .grid { grid-template-columns: 1fr; }
+  .card, .card-quran, .card-prayer { grid-column: span 1; }
+  .card-quran { min-height: 0; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .card { transition: none; }
+  .card:hover { transform: none; }
+}
